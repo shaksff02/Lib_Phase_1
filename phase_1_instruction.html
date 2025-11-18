@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Phase 1 Instructions – Library Management System (Comprehensive Backend Guide)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            color: #1d1d1d;
+            background: #f5f7fb;
+        }
+        header {
+            background: #1f3c88;
+            color: #fff;
+            padding: 40px 20px;
+        }
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.2em;
+        }
+        header p {
+            margin: 0;
+            max-width: 900px;
+            font-size: 1.05em;
+        }
+        main {
+            max-width: 1100px;
+            margin: 20px auto 60px;
+            padding: 0 20px;
+        }
+        section {
+            background: #fff;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(31, 60, 136, 0.08);
+            padding: 28px 32px;
+        }
+        h2 {
+            color: #1f3c88;
+            margin-top: 0;
+            font-size: 1.8em;
+            border-bottom: 3px solid #1f3c88;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #25316d;
+            font-size: 1.3em;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+        h4 {
+            color: #3d4a8f;
+            font-size: 1.1em;
+            margin-top: 18px;
+        }
+        pre {
+            background: #0f172a;
+            color: #e2e8f0;
+            padding: 16px 18px;
+            overflow-x: auto;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.5;
+            border-left: 4px solid #3d5af1;
+        }
+        code {
+            font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+            background: #f0f0f0;
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        pre code {
+            background: none;
+            padding: 0;
+        }
+        ul {
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .callout {
+            border-left: 5px solid #1f3c88;
+            background: #ecf2ff;
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin: 18px 0;
+        }
+        .callout strong {
+            color: #1f3c88;
+        }
+        .warning {
+            border-left: 5px solid #ff6b6b;
+            background: #ffe6e6;
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin: 18px 0;
+        }
+        .tip {
+            border-left: 5px solid #51cf66;
+            background: #e6ffed;
+            padding: 16px 20px;
+            border-radius: 6px;
+            margin: 18px 0;
+        }
+        .two-column {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .two-column div {
+            background: #eef2ff;
+            padding: 16px;
+            border-radius: 8px;
+            border-left: 4px solid #3d5af1;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #dbe1f1;
+            padding: 12px 14px;
+            text-align: left;
+        }
+        th {
+            background: #f0f4ff;
+            color: #212a5c;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background: #f9faff;
+        }
+        .concept-box {
+            background: #f8f9ff;
+            border: 2px solid #3d5af1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .concept-box h4 {
+            margin-top: 0;
+            color: #1f3c88;
+        }
+        footer {
+            text-align: center;
+            padding: 40px 20px 50px;
+            color: #5c647c;
+            font-size: 1.05em;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Phase 1 – Core Project Setup & Book Listing (Complete Backend Guide)</h1>
+    <p>
+        Phase 1 is where your journey into Django begins. We'll bootstrap a complete Django project from scratch,
+        set up database connectivity to MySQL, create your first data model (the <code>Book</code> model),
+        register it with Django admin for easy CRUD operations, and build your first view + template to display books.
+        This comprehensive guide explains <strong>every single concept</strong> so you understand not just what to do,
+        but <strong>why</strong> we do it. By the end, you'll have a working library system showing all books.
+    </p>
+</header>
+<main>
+    <section id="learning-outcomes">
+        <h2>Learning Outcomes – What You'll Understand</h2>
+        <p>By the end of Phase 1, you will understand:</p>
+        <div class="two-column">
+            <div>
+                <h3>Django Architecture Concepts</h3>
+                <ul>
+                    <li>Project vs App distinction</li>
+                    <li>MTV (Model-Template-View) pattern</li>
+                    <li>How URLs route to views</li>
+                    <li>Django settings configuration</li>
+                    <li>Database connection setup</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Database & Models</h3>
+                <ul>
+                    <li>Django ORM (Object-Relational Mapping)</li>
+                    <li>Model field types and options</li>
+                    <li>Migrations and schema management</li>
+                    <li>Model methods and `__str__` representation</li>
+                    <li>Metadata configuration with `Meta` class</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Views & Templates</h3>
+                <ul>
+                    <li>Function-based views</li>
+                    <li>Context data passing to templates</li>
+                    <li>Template rendering with `render()`</li>
+                    <li>Django template syntax basics</li>
+                    <li>Template filters and tags</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Django Admin Integration</h3>
+                <ul>
+                    <li>ModelAdmin registration</li>
+                    <li>Admin customization options</li>
+                    <li>Quick CRUD operations</li>
+                    <li>Admin decorators</li>
+                    <li>Display configuration</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="prerequisites">
+        <h2>Prerequisites & Setup</h2>
+        <h3>Required Software</h3>
+        <ul>
+            <li><strong>Python 3.12+</strong> installed and added to system PATH</li>
+            <li><strong>MySQL Server</strong> running on localhost:3306</li>
+            <li><strong>Virtual Environment</strong> (recommended but optional)</li>
+            <li><strong>Text Editor</strong> or IDE (VS Code, PyCharm, etc.)</li>
+        </ul>
+
+        <h3>Required Python Packages</h3>
+        <p>Before starting, install these packages in your virtual environment:</p>
+        <pre>pip install django==5.2.7 mysqlclient</pre>
+        <p><strong>Why these specific packages?</strong></p>
+        <ul>
+            <li><code>django==5.2.7</code> – The web framework we're using (specific version for consistency)</li>
+            <li><code>mysqlclient</code> – Python driver to communicate with MySQL database</li>
+        </ul>
+
+        <h3>Verify Installation</h3>
+        <pre>
+python --version          # Should show Python 3.12+
+django-admin --version    # Should show Django 5.2.7
+mysql -u root -p          # Test MySQL connection (press Ctrl+C to exit)</pre>
+
+        <div class="tip">
+            <strong>Tip:</strong> If you get "command not found" errors, make sure Python and MySQL are added to your system PATH.
+        </div>
+    </section>
+
+    <section id="django-concepts">
+        <h2>Core Django Concepts – Explained</h2>
+
+        <div class="concept-box">
+            <h4>What is Django?</h4>
+            <p>Django is a <strong>web framework</strong> – a collection of pre-built tools and patterns that help you
+            build web applications quickly. Instead of writing everything from scratch, Django handles routing, database
+            management, authentication, and more.</p>
+        </div>
+
+        <div class="concept-box">
+            <h4>MTV Architecture (Model-Template-View)</h4>
+            <p>Django follows the MTV pattern to organize code:</p>
+            <ul>
+                <li><strong>Model:</strong> Defines your data structure (database tables). A `Book` model becomes a table.</li>
+                <li><strong>Template:</strong> HTML files that render the user interface. Shows book data to users.</li>
+                <li><strong>View:</strong> Python function that fetches data via models, processes it, and passes it to templates.</li>
+            </ul>
+            <p><strong>Flow:</strong> User visits URL → Django calls View → View fetches Model data → View renders Template → User sees HTML page</p>
+        </div>
+
+        <div class="concept-box">
+            <h4>Project vs App</h4>
+            <p><strong>Project:</strong> The entire website/application (example: <code>phase_1</code>). Contains settings and URLs.</p>
+            <p><strong>App:</strong> A self-contained module within the project (example: <code>myapp</code>). Contains models, views, templates for a specific feature.</p>
+            <p>A Django project can have multiple apps (books app, users app, orders app, etc.). Each app handles a specific responsibility.</p>
+        </div>
+
+        <div class="concept-box">
+            <h4>The Django ORM (Object-Relational Mapping)</h4>
+            <p>The ORM is Django's way of letting you interact with databases using Python objects instead of raw SQL.</p>
+            <p><strong>Without ORM (raw SQL):</strong></p>
+            <pre>SELECT * FROM myapp_book WHERE quantity > 0;</pre>
+            <p><strong>With Django ORM:</strong></p>
+            <pre>Book.objects.filter(quantity__gt=0)</pre>
+            <p>The ORM translates Python into SQL automatically. Benefits: cleaner code, fewer SQL errors, database portability.</p>
+        </div>
+
+        <div class="concept-box">
+            <h4>Migrations – How Django Manages Database Schema</h4>
+            <p>When you change a model (add/remove fields), you need to update the database table. Django uses <strong>migrations</strong> 
+            to track and apply these changes.</p>
+            <ul>
+                <li><code>makemigrations</code> – Detects changes in models and creates a migration file</li>
+                <li><code>migrate</code> – Applies migration files to the actual database</li>
+            </ul>
+            <p>This approach keeps your database schema in sync with your code and is version-controlled (you can revert changes).</p>
+        </div>
+    </section>
+
+    <section id="project-structure">
+        <h2>Project Structure & File Organization</h2>
+        <p>After Phase 1, your directory structure looks like this:</p>
+        <pre>
+lib_man_system_V2/
+├── manage.py                  # CLI tool for Django commands
+├── phase_1/                   # PROJECT folder
+│   ├── __init__.py            # Makes phase_1 a Python package
+│   ├── settings.py            # Configuration (database, apps, etc.)
+│   ├── urls.py                # Main URL routing
+│   ├── asgi.py                # ASGI config (for production)
+│   └── wsgi.py                # WSGI config (for production)
+├── myapp/                     # APP folder
+│   ├── migrations/            # Database migration files
+│   ├── __init__.py
+│   ├── admin.py               # Django admin configuration
+│   ├── apps.py                # App configuration
+│   ├── models.py              # Database models
+│   ├── tests.py               # Unit tests
+│   ├── urls.py                # App-specific URL routing
+│   └── views.py               # View functions
+└── templates/
+    └── myapp/
+        └── book_list.html     # Template for displaying books
+        </pre>
+
+        <h3>What Each File Does</h3>
+        <table>
+            <thead>
+            <tr>
+                <th>File/Folder</th>
+                <th>Purpose</th>
+                <th>You'll Edit?</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>manage.py</code></td>
+                <td>Django command-line utility. Run migrations, start server, create superusers.</td>
+                <td>No</td>
+            </tr>
+            <tr>
+                <td><code>phase_1/settings.py</code></td>
+                <td>Global configuration: database connection, installed apps, templates location, secret key.</td>
+                <td>Yes (database config)</td>
+            </tr>
+            <tr>
+                <td><code>phase_1/urls.py</code></td>
+                <td>Main URL router. Delegates requests to app URLs.</td>
+                <td>Yes (include app urls)</td>
+            </tr>
+            <tr>
+                <td><code>myapp/models.py</code></td>
+                <td>Defines your data models (tables). The <code>Book</code> model goes here.</td>
+                <td>Yes (create Book model)</td>
+            </tr>
+            <tr>
+                <td><code>myapp/admin.py</code></td>
+                <td>Configures Django admin dashboard. Register models for CRUD.</td>
+                <td>Yes (register Book)</td>
+            </tr>
+            <tr>
+                <td><code>myapp/views.py</code></td>
+                <td>Contains view functions that process requests and return responses.</td>
+                <td>Yes (create book_list view)</td>
+            </tr>
+            <tr>
+                <td><code>myapp/urls.py</code></td>
+                <td>App-specific URL patterns. Maps URLs to views.</td>
+                <td>Yes (create book_list route)</td>
+            </tr>
+            <tr>
+                <td><code>templates/myapp/book_list.html</code></td>
+                <td>HTML template that renders the book list to users.</td>
+                <td>Yes (create template)</td>
+            </tr>
+            <tr>
+                <td><code>myapp/migrations/</code></td>
+                <td>Auto-generated migration files tracking database changes.</td>
+                <td>No (auto-created)</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="detailed-setup">
+        <h2>Step-by-Step Implementation</h2>
+
+        <h3>Step 1: Create Django Project & App</h3>
+        <p>Open your terminal/command prompt in the <code>lib_man_system_V2</code> folder and run:</p>
+        <pre>
+django-admin startproject phase_1 .
+python manage.py startapp myapp</pre>
+        <p><strong>What happened?</strong></p>
+        <ul>
+            <li><code>django-admin startproject phase_1 .</code> creates the project folder with initial files</li>
+            <li><code>python manage.py startapp myapp</code> creates the app folder</li>
+            <li>The dot (<code>.</code>) means "create files in current directory" instead of creating a subdirectory</li>
+        </ul>
+
+        <h3>Step 2: Register the App in Django Settings</h3>
+        <p>Django needs to know your app exists. Edit <code>phase_1/settings.py</code> and find the <code>INSTALLED_APPS</code> list:</p>
+        <pre>
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'myapp',  # ADD THIS LINE
+]</pre>
+        <p><strong>Why?</strong> Django won't recognize your app's models, views, or admin configurations without this.</p>
+
+        <h3>Step 3: Configure Database Connection</h3>
+        <p>By default, Django uses SQLite (a file-based database). We need MySQL instead.</p>
+        <p>Edit <code>phase_1/settings.py</code>, find the <code>DATABASES</code> dict, and replace it:</p>
+        <pre>
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',      # Use MySQL driver
+        'NAME': 'library_phase_1',                 # Database name
+        'USER': 'root',                            # MySQL username
+        'PASSWORD': '',                            # MySQL password (empty for root)
+        'HOST': 'localhost',                       # Database server location
+        'PORT': '3306',                            # MySQL port
+    }
+}</pre>
+        <p><strong>What each setting means:</strong></p>
+        <ul>
+            <li><code>ENGINE</code> – Which database system to use. 'django.db.backends.mysql' tells Django to connect via MySQL</li>
+            <li><code>NAME</code> – The database name (you must create this manually in MySQL first!)</li>
+            <li><code>USER</code> & <code>PASSWORD</code> – MySQL credentials</li>
+            <li><code>HOST</code> & <code>PORT</code> – Where MySQL server is running</li>
+        </ul>
+
+        <div class="warning">
+            <strong>Important:</strong> Create the MySQL database BEFORE running migrations:
+            <pre>
+mysql -u root -p
+CREATE DATABASE library_phase_1 CHARACTER SET utf8mb4;
+EXIT;</pre>
+            <code>CHARACTER SET utf8mb4</code> ensures the database supports all character types (emojis, special characters, etc.).
+        </div>
+
+        <h3>Step 4: Build the Book Model</h3>
+        <p>The model defines what data we store. Edit <code>myapp/models.py</code> and add the <code>Book</code> class:</p>
+        <pre>
+from django.db import models
+
+class Book(models.Model):
+    # Fields define the columns in the database table
+    title = models.CharField(max_length=200)
+    author = models.CharField(max_length=200)
+    isbn = models.CharField(max_length=13, unique=True)
+    quantity = models.IntegerField(default=1)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        # This method returns a string representation of the object
+        # Used in admin and when printing the object
+        return self.title
+
+    class Meta:
+        # Meta class contains model metadata/configuration
+        ordering = ['-created_at']  # Show newest books first</pre>
+
+        <h4>Understanding Each Field</h4>
+        <table>
+            <thead>
+            <tr>
+                <th>Field</th>
+                <th>Type</th>
+                <th>Explanation</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td><code>title</code></td>
+                <td>CharField</td>
+                <td>Text field. <code>max_length=200</code> means max 200 characters. Creates VARCHAR(200) in MySQL.</td>
+            </tr>
+            <tr>
+                <td><code>author</code></td>
+                <td>CharField</td>
+                <td>Text field for book author name. Also limited to 200 characters.</td>
+            </tr>
+            <tr>
+                <td><code>isbn</code></td>
+                <td>CharField</td>
+                <td>ISBN code. <code>unique=True</code> prevents duplicate ISBNs in database (enforced at database level).</td>
+            </tr>
+            <tr>
+                <td><code>quantity</code></td>
+                <td>IntegerField</td>
+                <td>How many copies we have. <code>default=1</code> means new books default to 1 copy.</td>
+            </tr>
+            <tr>
+                <td><code>created_at</code></td>
+                <td>DateTimeField</td>
+                <td><code>auto_now_add=True</code> automatically sets current date/time when record is created (never changes after).</td>
+            </tr>
+            <tr>
+                <td><code>updated_at</code></td>
+                <td>DateTimeField</td>
+                <td><code>auto_now=True</code> automatically updates to current date/time EVERY TIME the record is saved.</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="concept-box">
+            <h4>CharField vs auto_now_add vs auto_now</h4>
+            <p><strong>CharField:</strong> Stores text. Must have <code>max_length</code> to prevent excessively long strings.</p>
+            <p><strong>auto_now_add:</strong> Set once when created. Tracks "when was this record created?" (immutable).</p>
+            <p><strong>auto_now:</strong> Updates every time you save. Tracks "when was this last modified?" (mutable).</p>
+            <p>Example: If you create a book on Nov 17, 2025:</p>
+            <ul>
+                <li>created_at = Nov 17, 2025 (never changes)</li>
+                <li>updated_at = Nov 17, 2025 (but changes to Nov 18, 2025 if you edit the title tomorrow)</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>The __str__ Method</h4>
+            <p>When Django displays a Book object (in admin, in shell, etc.), it calls <code>__str__()</code> to get a human-readable string.
+            Without it, you'd see something like: &lt;Book: Book object (1)&gt;</p>
+            <p>With <code>return self.title</code>, you see the actual book title instead. Much more helpful!</p>
+        </div>
+
+        <div class="concept-box">
+            <h4>The Meta Class</h4>
+            <p>The <code>Meta</code> class contains model-level configuration that doesn't fit in individual fields.</p>
+            <p><code>ordering = ['-created_at']</code> means:</p>
+            <ul>
+                <li>Whenever you fetch all books with <code>Book.objects.all()</code>, they're automatically sorted by creation date</li>
+                <li>The minus sign (<code>-</code>) means descending (newest first)</li>
+                <li>Without the minus: ascending (oldest first)</li>
+            </ul>
+        </div>
+
+        <h3>Step 5: Create & Run Migrations</h3>
+        <p>Now tell Django to create the database table based on your model:</p>
+        <pre>
+python manage.py makemigrations myapp
+python manage.py migrate</pre>
+
+        <p><strong>What happens in each command?</strong></p>
+        <ul>
+            <li><code>makemigrations myapp</code>
+                <ul>
+                    <li>Detects changes in <code>myapp/models.py</code> compared to the database</li>
+                    <li>Creates a migration file in <code>myapp/migrations/0001_initial.py</code></li>
+                    <li>This file is like a "recipe" for changing the database</li>
+                </ul>
+            </li>
+            <li><code>migrate</code>
+                <ul>
+                    <li>Reads all migration files</li>
+                    <li>Applies them to the actual MySQL database</li>
+                    <li>Creates the <code>myapp_book</code> table with all your fields</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="tip">
+            <strong>Pro Tip:</strong> You can inspect migrations with:
+            <pre>python manage.py showmigrations myapp</pre>
+            This lists all migrations and which ones have been applied.
+        </div>
+
+        <h3>Step 6: Register Book Model in Django Admin</h3>
+        <p>Django Admin is a built-in interface to manage your data without building forms. Register your model in <code>myapp/admin.py</code>:</p>
+        <pre>
+from django.contrib import admin
+from .models import Book
+
+@admin.register(Book)
+class BookAdmin(admin.ModelAdmin):
+    # What columns to show in the list view
+    list_display = ('title', 'author', 'isbn', 'quantity', 'created_at')
+    
+    # What fields to search by
+    search_fields = ('title', 'author', 'isbn')
+    
+    # What fields to filter by
+    list_filter = ('created_at', 'updated_at')
+    
+    # Default sort order
+    ordering = ('-created_at',)</pre>
+
+        <h4>Understanding @admin.register Decorator</h4>
+        <p>The <code>@admin.register(Book)</code> decorator is shorthand for:</p>
+        <pre>
+class BookAdmin(admin.ModelAdmin):
+    ...
+
+admin.site.register(Book, BookAdmin)</pre>
+        <p>It "registers" the Book model with Django Admin. Without this, you can't edit books in the admin dashboard.</p>
+
+        <h4>BookAdmin Configuration Explained</h4>
+        <ul>
+            <li><code>list_display</code> – Which fields appear in the list view (the table)</li>
+            <li><code>search_fields</code> – Fields you can search by in the admin interface</li>
+            <li><code>list_filter</code> – Filter options on the right sidebar</li>
+            <li><code>ordering</code> – Default sort order (newest books first with <code>-created_at</code>)</li>
+        </ul>
+
+        <h3>Step 7: Create the Book List View</h3>
+        <p>A view is a Python function that handles HTTP requests. Create one in <code>myapp/views.py</code>:</p>
+        <pre>
+from django.shortcuts import render
+from .models import Book
+
+def book_list(request):
+    # Step 1: Fetch all books from database using ORM
+    books = Book.objects.all()
+    
+    # Step 2: Prepare data to send to template (context)
+    context = {
+        'books': books,  # All book objects
+        'total_books': Book.objects.count(),  # Total count
+        'available_books': Book.objects.filter(quantity__gt=0).count(),  # Books in stock
+    }
+    
+    # Step 3: Render template with context data
+    return render(request, 'myapp/book_list.html', context)</pre>
+
+        <h4>Line-by-Line Explanation</h4>
+        <ul>
+            <li><code>from django.shortcuts import render</code>
+                <ul>
+                    <li><code>render()</code> is a utility function that combines template + context into HTML</li>
+                </ul>
+            </li>
+            <li><code>from .models import Book</code>
+                <ul>
+                    <li>Import the Book model so we can query the database</li>
+                    <li>The dot (.) means "from current package" (myapp)</li>
+                </ul>
+            </li>
+            <li><code>def book_list(request):</code>
+                <ul>
+                    <li><code>request</code> object contains information about the HTTP request (URL, GET/POST data, session, etc.)</li>
+                </ul>
+            </li>
+            <li><code>books = Book.objects.all()</code>
+                <ul>
+                    <li>Use Django ORM to fetch all Book records from database</li>
+                    <li><code>.objects</code> is the "manager" – provides methods to query the model</li>
+                    <li><code>.all()</code> returns all records as a QuerySet (Django's version of a database cursor)</li>
+                </ul>
+            </li>
+            <li><code>Book.objects.count()</code>
+                <ul>
+                    <li>SQL equivalent: <code>SELECT COUNT(*) FROM myapp_book</code></li>
+                    <li>Returns total number of books as an integer</li>
+                </ul>
+            </li>
+            <li><code>Book.objects.filter(quantity__gt=0).count()</code>
+                <ul>
+                    <li>Filter books where quantity > 0 (double underscore <code>__</code> means "query parameter")</li>
+                    <li><code>gt</code> = "greater than"</li>
+                    <li>SQL equivalent: <code>SELECT COUNT(*) FROM myapp_book WHERE quantity > 0</code></li>
+                    <li>Returns count of books in stock</li>
+                </ul>
+            </li>
+            <li><code>context = {...}</code>
+                <ul>
+                    <li>Dictionary of data to pass to template</li>
+                    <li>Template can access all keys: {{ books }}, {{ total_books }}, etc.</li>
+                </ul>
+            </li>
+            <li><code>return render(...)</code>
+                <ul>
+                    <li>Renders <code>myapp/book_list.html</code> with context data</li>
+                    <li>Django inserts context variables into HTML template</li>
+                    <li>Returns final HTML to user's browser</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="concept-box">
+            <h4>ORM Query Lookup Parameters</h4>
+            <p>Django ORM uses double underscores for query filters:</p>
+            <ul>
+                <li><code>filter(quantity__gt=0)</code> → quantity > 0 (greater than)</li>
+                <li><code>filter(quantity__gte=5)</code> → quantity >= 5 (greater than or equal)</li>
+                <li><code>filter(quantity__lt=10)</code> → quantity < 10 (less than)</li>
+                <li><code>filter(title__contains='Python')</code> → title contains 'Python'</li>
+                <li><code>filter(title__icontains='python')</code> → case-insensitive contains</li>
+                <li><code>filter(created_at__year=2025)</code> → books created in 2025</li>
+            </ul>
+        </div>
+
+        <h3>Step 8: Wire Up URLs – Map URLs to Views</h3>
+        <p>When a user visits a URL, Django needs to know which view to call. Create <code>myapp/urls.py</code>:</p>
+        <pre>
+from django.urls import path
+from . import views
+
+app_name = 'myapp'
+
+urlpatterns = [
+    path('books/', views.book_list, name='book_list'),
+]</pre>
+
+        <h4>URL Configuration Explained</h4>
+        <ul>
+            <li><code>app_name = 'myapp'</code>
+                <ul>
+                    <li>Namespace to avoid URL name conflicts if you have multiple apps</li>
+                    <li>Lets you reference this URL as <code>{% url 'myapp:book_list' %}</code> in templates</li>
+                </ul>
+            </li>
+            <li><code>path('books/', views.book_list, name='book_list')</code>
+                <ul>
+                    <li><code>'books/'</code> – The URL path (localhost:8000/books/)</li>
+                    <li><code>views.book_list</code> – Which view function to call</li>
+                    <li><code>name='book_list'</code> – A unique identifier for this URL (used in templates/redirects)</li>
+                </ul>
+            </li>
+        </ul>
+
+        <p>Now include app URLs in the main project. Edit <code>phase_1/urls.py</code>:</p>
+        <pre>
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('myapp.urls')),  # Include all myapp URLs
+]</pre>
+
+        <p><strong>What <code>include()</code> does:</strong> Imports all URLs from <code>myapp/urls.py</code> and includes them in the main project.</p>
+
+        <h3>Step 9: Create the Template</h3>
+        <p>Templates are HTML files that Django renders with context data. Create <code>templates/myapp/book_list.html</code>:</p>
+        <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Library Books&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: Arial; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f0f0f0; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Library Inventory&lt;/h1&gt;
+    
+    &lt;!-- Display statistics --&gt;
+    &lt;p&gt;
+        &lt;strong&gt;Total Books:&lt;/strong&gt; {{ total_books }} |
+        &lt;strong&gt;Available Titles:&lt;/strong&gt; {{ available_books }}
+    &lt;/p&gt;
+
+    &lt;!-- Display books table --&gt;
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Title&lt;/th&gt;
+                &lt;th&gt;Author&lt;/th&gt;
+                &lt;th&gt;ISBN&lt;/th&gt;
+                &lt;th&gt;Quantity&lt;/th&gt;
+                &lt;th&gt;Created&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            {% for book in books %}
+                &lt;tr&gt;
+                    &lt;td&gt;{{ book.title }}&lt;/td&gt;
+                    &lt;td&gt;{{ book.author }}&lt;/td&gt;
+                    &lt;td&gt;{{ book.isbn }}&lt;/td&gt;
+                    &lt;td&gt;{{ book.quantity }}&lt;/td&gt;
+                    &lt;td&gt;{{ book.created_at|date:"Y-m-d" }}&lt;/td&gt;
+                &lt;/tr&gt;
+            {% empty %}
+                &lt;tr&gt;&lt;td colspan="5"&gt;No books found.&lt;/td&gt;&lt;/tr&gt;
+            {% endfor %}
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+        <h4>Django Template Syntax Explained</h4>
+        <ul>
+            <li><code>{{ variable }}</code>
+                <ul>
+                    <li>Displays the value of a variable from context</li>
+                    <li><code>{{ total_books }}</code> outputs the total_books value (e.g., 15)</li>
+                    <li><code>{{ book.title }}</code> accesses the title attribute of a book object</li>
+                </ul>
+            </li>
+            <li><code>{% for ... %}</code>
+                <ul>
+                    <li>Loops through a list of items</li>
+                    <li><code>{% for book in books %}</code> loops through each book</li>
+                    <li>Each iteration is available as the <code>book</code> variable</li>
+                </ul>
+            </li>
+            <li><code>{% empty %}</code>
+                <ul>
+                    <li>Fallback if the list is empty</li>
+                    <li>Displays "No books found" if there are no books</li>
+                </ul>
+            </li>
+            <li><code>{{ book.created_at|date:"Y-m-d" }}</code>
+                <ul>
+                    <li>Pipe character (<code>|</code>) applies a "filter"</li>
+                    <li><code>date:"Y-m-d"</code> formats the date as YYYY-MM-DD</li>
+                    <li>Without filter: "2025-11-17 14:30:45.123456"</li>
+                    <li>With filter: "2025-11-17"</li>
+                </ul>
+            </li>
+        </ul>
+
+        <div class="tip">
+            <strong>Note:</strong> Django looks for templates in a specific location. Make sure your folder structure is exact:
+            <pre>
+templates/
+└── myapp/
+    └── book_list.html  ✓ Correct
+            </pre>
+            NOT: <pre>
+templates/book_list.html  ✗ Wrong (Django won't find it)
+            </pre>
+        </div>
+
+    </section>
+
+    <section id="running-project">
+        <h2>Running the Project</h2>
+
+        <h3>Step 1: Create Virtual Environment (Recommended)</h3>
+        <p>A virtual environment isolates your project dependencies:</p>
+        <pre>
+# Windows
+python -m venv venv
+venv\Scripts\activate
+
+# macOS/Linux
+python3 -m venv venv
+source venv/bin/activate</pre>
+        <p>You should see <code>(venv)</code> at the start of your terminal prompt when activated.</p>
+
+        <h3>Step 2: Install Dependencies</h3>
+        <pre>pip install django==5.2.7 mysqlclient</pre>
+
+        <h3>Step 3: Create Database in MySQL</h3>
+        <pre>
+mysql -u root -p
+# Enter password (or press Enter if no password)
+CREATE DATABASE library_phase_1 CHARACTER SET utf8mb4;
+EXIT;</pre>
+
+        <h3>Step 4: Run Migrations</h3>
+        <pre>
+python manage.py makemigrations myapp
+python manage.py migrate</pre>
+        <p>You should see output like:</p>
+        <pre>
+Migrations for 'myapp':
+  myapp/migrations/0001_initial.py
+    - Create model Book
+    
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, myapp, sessions
+Running migrations:
+  Applying myapp.0001_initial... OK</pre>
+
+        <h3>Step 5: Create Superuser (Admin Account)</h3>
+        <pre>
+python manage.py createsuperuser
+# Follow prompts for username, email, password</pre>
+
+        <h3>Step 6: Start Development Server</h3>
+        <pre>python manage.py runserver</pre>
+        <p>You should see:</p>
+        <pre>
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.</pre>
+
+        <h3>Step 7: Access the Application</h3>
+        <p>Open your web browser and visit:</p>
+        <ul>
+            <li><strong>Books List:</strong> http://127.0.0.1:8000/books/</li>
+            <li><strong>Django Admin:</strong> http://127.0.0.1:8000/admin/</li>
+        </ul>
+        <p>Use the superuser credentials from Step 5 to log into admin.</p>
+
+        <h3>Step 8: Add Sample Books</h3>
+        <p>In Django Admin:</p>
+        <ol>
+            <li>Navigate to http://127.0.0.1:8000/admin/</li>
+            <li>Click "Books" under myapp</li>
+            <li>Click "Add Book"</li>
+            <li>Fill in the form: Title, Author, ISBN, Quantity</li>
+            <li>Click "Save"</li>
+            <li>Go back to http://127.0.0.1:8000/books/ to see your books listed</li>
+        </ol>
+
+        <div class="tip">
+            <strong>Tip:</strong> To stop the development server, press <code>Ctrl+C</code> in your terminal.
+        </div>
+    </section>
+
+    <section id="troubleshooting">
+        <h2>Troubleshooting Common Errors</h2>
+
+        <h3>Error 1: ModuleNotFoundError: No module named 'django'</h3>
+        <p><strong>Cause:</strong> Django not installed</p>
+        <p><strong>Solution:</strong> Install Django:</p>
+        <pre>pip install django==5.2.7 mysqlclient</pre>
+
+        <h3>Error 2: django.core.exceptions.ImproperlyConfigured: Installed app config not found</h3>
+        <p><strong>Cause:</strong> 'myapp' not added to INSTALLED_APPS</p>
+        <p><strong>Solution:</strong> Edit <code>phase_1/settings.py</code> and add <code>'myapp'</code> to INSTALLED_APPS list</p>
+
+        <h3>Error 3: django.db.utils.OperationalError: (1049, "Unknown database 'library_phase_1'")</h3>
+        <p><strong>Cause:</strong> Database not created in MySQL</p>
+        <p><strong>Solution:</strong> Create database manually:</p>
+        <pre>
+mysql -u root -p
+CREATE DATABASE library_phase_1 CHARACTER SET utf8mb4;
+EXIT;</pre>
+
+        <h3>Error 4: no such table: myapp_book</h3>
+        <p><strong>Cause:</strong> Migrations not applied</p>
+        <p><strong>Solution:</strong> Run migrations:</p>
+        <pre>
+python manage.py makemigrations myapp
+python manage.py migrate</pre>
+
+        <h3>Error 5: TemplateDoesNotExist: myapp/book_list.html</h3>
+        <p><strong>Cause:</strong> Template file not in correct location</p>
+        <p><strong>Solution:</strong> Verify folder structure:</p>
+        <pre>
+templates/
+└── myapp/
+    └── book_list.html  ✓ Correct</pre>
+        <p>NOT:</p>
+        <pre>
+templates/book_list.html  ✗ Wrong
+myapp/templates/book_list.html  ✗ Wrong</pre>
+
+        <h3>Error 6: (1054, "Unknown column 'myapp_book.quantity' in 'field list'")</h3>
+        <p><strong>Cause:</strong> Model changed but migrations not applied</p>
+        <p><strong>Solution:</strong> After changing a model:</p>
+        <pre>
+python manage.py makemigrations myapp
+python manage.py migrate</pre>
+
+        <h3>Error 7: Port 8000 Already in Use</h3>
+        <p><strong>Cause:</strong> Another process using port 8000 (or dev server still running)</p>
+        <p><strong>Solution:</strong> Use a different port:</p>
+        <pre>python manage.py runserver 8001</pre>
+    </section>
+
+    <section id="key-concepts-summary">
+        <h2>Key Concepts Summary</h2>
+
+        <div class="concept-box">
+            <h4>1. Django Project Structure</h4>
+            <ul>
+                <li><strong>Project:</strong> <code>phase_1/</code> – Settings, URLs, configuration</li>
+                <li><strong>App:</strong> <code>myapp/</code> – Models, views, templates, admin</li>
+                <li>A project can contain many apps</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>2. MTV Pattern</h4>
+            <ul>
+                <li><strong>Model:</strong> Data structure (Book table)</li>
+                <li><strong>Template:</strong> HTML view (book_list.html)</li>
+                <li><strong>View:</strong> Logic that connects them (book_list function)</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>3. Django ORM</h4>
+            <ul>
+                <li>Write Python instead of SQL</li>
+                <li><code>Book.objects.all()</code> instead of <code>SELECT * FROM book</code></li>
+                <li>Safer, more readable, database-agnostic</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>4. Migrations</h4>
+            <ul>
+                <li>Version control for database schema</li>
+                <li><code>makemigrations</code> = create migration file</li>
+                <li><code>migrate</code> = apply to database</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>5. Django Admin</h4>
+            <ul>
+                <li>Built-in admin interface for CRUD operations</li>
+                <li>Register models with <code>@admin.register</code></li>
+                <li>Customize display, search, filters</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>6. URL Routing</h4>
+            <ul>
+                <li>Map URLs to view functions</li>
+                <li><code>path('books/', views.book_list, name='book_list')</code></li>
+                <li>Use URL names for flexibility (change paths without breaking code)</li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <h4>7. Templates</h4>
+            <ul>
+                <li>HTML with Django template syntax</li>
+                <li>{{ variable }} for display</li>
+                <li>{% for %} {% if %} for logic</li>
+                <li>| filters for formatting (date, title case, etc.)</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="learning-challenges">
+        <h2>Challenge Exercises</h2>
+        <p>Test your understanding with these exercises:</p>
+
+        <h3>Challenge 1: Add a New Field</h3>
+        <ol>
+            <li>Add a <code>genre</code> field to the Book model (CharField, max_length=50)</li>
+            <li>Run <code>makemigrations</code> and <code>migrate</code></li>
+            <li>Add genre to BookAdmin's <code>list_display</code></li>
+            <li>Add genre to the template's table</li>
+            <li>Create/edit a book in admin to set the genre</li>
+            <li>View the books page – you should see the genre column</li>
+        </ol>
+
+        <h3>Challenge 2: Filter Books</h3>
+        <ol>
+            <li>In the view, create a QuerySet that gets only available books (quantity > 0)</li>
+            <li>Pass this to the template as <code>'available_books_list'</code> in context</li>
+            <li>In the template, display this list in a separate section</li>
+            <li>Verify you only see books with quantity > 0</li>
+        </ol>
+
+        <h3>Challenge 3: Add Search Capability</h3>
+        <ol>
+            <li>Modify the book_list view to accept a search parameter from URL</li>
+            <li>Filter books by title containing the search term (case-insensitive)</li>
+            <li>Display the search term in the template</li>
+            <li>Test: http://127.0.0.1:8000/books/?search=Python</li>
+        </ol>
+
+        <h3>Challenge 4: Add Author Listing</h3>
+        <ol>
+            <li>Create a new view <code>author_list</code> that shows unique authors</li>
+            <li>Add URL <code>path('authors/', views.author_list, name='author_list')</code></li>
+            <li>Create template <code>author_list.html</code> showing all authors and book counts</li>
+            <li><strong>Hint:</strong> Use <code>Book.objects.values('author').distinct()</code> or <code>values_list</code></li>
+        </ol>
+
+        <h3>Challenge 5: Statistics Dashboard</h3>
+        <ol>
+            <li>Create a new view <code>stats</code> that calculates:</li>
+            <ul>
+                <li>Total books</li>
+                <li>Average quantity</li>
+                <li>Books with 0 quantity</li>
+                <li>Most recent book added</li>
+            </ul>
+            <li>Create a template <code>stats.html</code> displaying these metrics</li>
+            <li><strong>Hint:</strong> Use Django ORM aggregate functions:
+                <pre>
+from django.db.models import Avg, Count, Max, Min
+Book.objects.aggregate(avg_qty=Avg('quantity'))</pre>
+            </li>
+        </ol>
+    </section>
+
+    <section id="best-practices">
+        <h2>Django Best Practices (Phase 1)</h2>
+
+        <div class="concept-box">
+            <h4>1. Always Use ORM, Not Raw SQL</h4>
+            <p>❌ Bad:</p>
+            <pre>
+# Never do this (SQL injection risk!)
+books = Book.objects.raw('SELECT * FROM myapp_book WHERE title = ' + user_input)</pre>
+            <p>✓ Good:</p>
+            <pre>
+books = Book.objects.filter(title=user_input)  # Safe</pre>
+        </div>
+
+        <div class="concept-box">
+            <h4>2. Use Model Methods for Business Logic</h4>
+            <p>❌ Bad:</p>
+            <pre>
+# Logic scattered in views
+if book.quantity > 0:
+    # ... do something</pre>
+            <p>✓ Good:</p>
+            <pre>
+# Logic in model
+class Book(models.Model):
+    ...
+    def is_available(self):
+        return self.quantity > 0
+
+# Use in view
+if book.is_available():
+    # ... do something</pre>
+        </div>
+
+        <div class="concept-box">
+            <h4>3. Keep Views Simple</h4>
+            <p>Views should do: fetch data → prepare context → render template. Complex logic belongs in models or utility functions.</p>
+        </div>
+
+        <div class="concept-box">
+            <h4>4. Use URL Names for Flexibility</h4>
+            <p>❌ Hard-coded URLs are fragile:</p>
+            <pre>
+# In template
+&lt;a href="/books/"&gt;Books&lt;/a&gt;  # If you change URL, this breaks</pre>
+            <p>✓ Use URL names:</p>
+            <pre>
+# In template
+&lt;a href="{% url 'myapp:book_list' %}"&gt;Books&lt;/a&gt;  # Changes automatically</pre>
+        </div>
+
+        <div class="concept-box">
+            <h4>5. Optimize Queries with select_related() (for later phases)</h4>
+            <p>When a model has ForeignKey fields, use <code>select_related()</code> to fetch related objects in one query instead of many.</p>
+        </div>
+
+        <div class="concept-box">
+            <h4>6. Use Meaningful Field Names and Model Methods</h4>
+            <p>✓ Good:</p>
+            <pre>
+class Book(models.Model):
+    title = models.CharField(...)
+    created_at = models.DateTimeField(...)
+    
+    def was_created_recently(self):
+        return self.created_at >= timezone.now() - timedelta(days=7)</pre>
+        </div>
+    </section>
+
+    <section id="next-steps">
+        <h2>What's Next – Phase 2 Preview</h2>
+        <p>In Phase 2, you'll learn:</p>
+        <ul>
+            <li><strong>ModelForms:</strong> Auto-generate forms from models</li>
+            <li><strong>CRUD Operations:</strong> Create, Read, Update, Delete books via web forms (not just admin)</li>
+            <li><strong>Search & Filters:</strong> Advanced filtering on the book list page</li>
+            <li><strong>Django Messages:</strong> Display success/error messages to users</li>
+            <li><strong>Form Validation:</strong> Custom validation rules</li>
+        </ul>
+    </section>
+</main>
+<footer>
+    <h3>Phase 1 Complete! 🎉</h3>
+    <p>You now understand Django fundamentals: projects, apps, models, views, templates, and admin.</p>
+    <p>You have a working library system that displays books from a MySQL database.</p>
+    <p>Ready for Phase 2? Learn CRUD operations, forms, and user interactions!</p>
+    <p><strong>Questions?</strong> Review the troubleshooting section above or ask your instructor.</p>
+</footer>
+</body>
+</html>
+
